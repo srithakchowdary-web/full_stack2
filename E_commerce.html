@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>E-Commerce Product Page</title>
+
+    <style>
+        body {
+            font-family: "Times New Roman";
+            font-size: 12pt;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .controls {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        select {
+            padding: 5px;
+            margin: 5px;
+            font-family: "Times New Roman";
+        }
+
+        .products {
+            display: block;
+        }
+
+        .product {
+            border: 1px solid black;
+            padding: 10px;
+        }
+
+        .product h3 {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Product Listing</h1>
+
+<div class="controls">
+    <!-- Sorting -->
+    <select id="sortSelect" onchange="sortProducts()">
+        <option value="">Sort By</option>
+        <option value="priceAsc">Price: Low to High</option>
+        <option value="priceDesc">Price: High to Low</option>
+        <option value="nameAsc">Name: A to Z</option>
+        <option value="nameDesc">Name: Z to A</option>
+        <option value="ratingAsc">Rating: Low to High</option>
+        <option value="ratingDesc">Rating: High to Low</option>
+    </select>
+
+    <!-- Filtering -->
+    <select id="categorySelect" onchange="filterProducts()">
+        <option value="all">All Categories</option>
+        <option value="Lipbalms">Lipbalms</option>
+        <option value="Clothing">Clothing</option>
+        <option value="Skincare">Skincare</option>
+        <option value="Footwear">Footwear</option>
+    </select>
+</div>
+
+<div class="products" id="productContainer"></div>
+
+<script>
+    const products = [
+        { name: "Laniege", price: 3000, rating: 5, category: "Lipbalms" },
+        { name: "Sugar pop", price: 180, rating: 4, category: "Lipbalms" },
+        { name: "Dot and key", price: 200, rating: 4, category: "Lipbalms" },
+        { name: "Chanel coco", price: 8000, rating: 5, category: "Lipbalms" },
+
+        { name: "H&M JJK", price: 1800, rating: 5, category: "Clothing" },
+        { name: "Levis Jeans", price: 5000, rating: 5, category: "Clothing" },
+        { name: "MM Coat", price: 1500, rating: 3, category: "Clothing" },
+        { name: "Tunic", price: 500, rating: 4, category: "Clothing" },
+
+        { name: "Requil moisturizer", price: 300, rating: 4, category: "Skincare" },
+        { name: "Peptide serum", price: 1200, rating: 5, category: "Skincare" },
+        { name: "Dot and key sunscreen", price: 350, rating: 3, category: "Skincare" },
+        { name: "Aloe vera gel", price: 200, rating: 4, category: "Skincare" },
+
+        { name: "Boots", price: 1800, rating: 4, category: "Footwear" },
+        { name: "Crocs", price: 1700, rating: 5, category: "Footwear" },
+        { name: "Shoes", price: 1500, rating: 4, category: "Footwear" },
+        { name: "Wedges", price: 1000, rating: 4, category: "Footwear" },
+
+        { name: "High heels", price: 2500, rating: 4, category: "Footwear" },
+        { name: "Bodycon", price: 2200, rating: 5, category: "Clothing" },
+        { name: "Tunic", price: 400, rating: 3, category: "Clothing" },
+        { name: "Body lotion", price: 500, rating: 4, category: "skincare" }
+    ];
+
+    let filteredProducts = [...products];
+
+    function displayProducts(list) {
+        const container = document.getElementById("productContainer");
+        container.innerHTML = "";
+
+        list.forEach(p => {
+            container.innerHTML += `
+                <div class="product">
+                    <h3>${p.name}</h3>
+                    <p>Price: ₹${p.price}</p>
+                    <p>Rating: ${p.rating}</p>
+                    <p>Category: ${p.category}</p>
+                </div>
+            `;
+        });
+    }
+
+    function sortProducts() {
+        const value = document.getElementById("sortSelect").value;
+
+        if (value === "priceAsc") filteredProducts.sort((a, b) => a.price - b.price);
+        if (value === "priceDesc") filteredProducts.sort((a, b) => b.price - a.price);
+        if (value === "nameAsc") filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+        if (value === "nameDesc") filteredProducts.sort((a, b) => b.name.localeCompare(a.name));
+        if (value === "ratingAsc") filteredProducts.sort((a, b) => a.rating - b.rating);
+        if (value === "ratingDesc") filteredProducts.sort((a, b) => b.rating - a.rating);
+
+        displayProducts(filteredProducts);
+    }
+
+    function filterProducts() {
+        const category = document.getElementById("categorySelect").value;
+
+        if (category === "all") {
+            filteredProducts = [...products];
+        } else {
+            filteredProducts = products.filter(p => p.category === category);
+        }
+
+        displayProducts(filteredProducts);
+    }
+
+    displayProducts(filteredProducts);
+</script>
+
+</body>
+</html>
